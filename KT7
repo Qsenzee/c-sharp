@@ -17,13 +17,11 @@ namespace KT7
                 new Motorcycle("Honda", "CB500", 2021, false),
                 new Motorcycle("Ural", "Gear Up", 2019, true)
             };
-
             Console.WriteLine("--- Полиморфизм ---");
             for (int i = 0; i < garage.Length; i++)
             {
                 ShowVehicle(garage[i]);
             }
-
             Console.WriteLine("--- Инкапсуляция ---");
             Car firstCar = (Car)garage[0];
             Console.WriteLine("Марка: " + firstCar.Brand);
@@ -33,10 +31,8 @@ namespace KT7
             Console.WriteLine("Год после изменения: " + firstCar.Year);
             firstCar.Year = 1500;
             Console.WriteLine("Год после неверного значения: " + firstCar.Year);
-
             Console.ReadKey();
         }
-
         static void ShowVehicle(Vehicle vehicle)
         {
             Console.WriteLine(vehicle.GetInfo());
@@ -44,30 +40,25 @@ namespace KT7
             Console.WriteLine();
         }
     }
-
     abstract class Vehicle
     {
         protected string brand;
         protected string model;
         protected int year;
-
         public Vehicle(string brand, string model, int year)
         {
             this.brand = brand;
             this.model = model;
             this.year = year;
         }
-
         public string Brand
         {
             get { return brand; }
         }
-
         public string Model
         {
             get { return model; }
         }
-
         public int Year
         {
             get { return year; }
@@ -81,59 +72,47 @@ namespace KT7
                 year = value;
             }
         }
-
         public abstract void StartEngine();
-
         public virtual string GetInfo()
         {
             return brand + " " + model + ", " + year + " г.";
         }
     }
-
     class Car : Vehicle
     {
         private int numberOfDoors;
-
         public Car(string brand, string model, int year, int numberOfDoors) : base(brand, model, year)
         {
             this.numberOfDoors = numberOfDoors;
         }
-
         public int NumberOfDoors
         {
             get { return numberOfDoors; }
         }
-
         public override void StartEngine()
         {
             Console.WriteLine("Двигатель автомобиля заведён");
         }
-
         public override string GetInfo()
         {
             return "Легковой автомобиль: " + base.GetInfo() + ", дверей: " + numberOfDoors;
         }
     }
-
     class Motorcycle : Vehicle
     {
         private bool hasSidecar;
-
         public Motorcycle(string brand, string model, int year, bool hasSidecar) : base(brand, model, year)
         {
             this.hasSidecar = hasSidecar;
         }
-
         public bool HasSidecar
         {
             get { return hasSidecar; }
         }
-
         public override void StartEngine()
         {
             Console.WriteLine("Двигатель мотоцикла заведён");
         }
-
         public override string GetInfo()
         {
             string sidecar = hasSidecar ? "с коляской" : "без коляски";
