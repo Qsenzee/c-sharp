@@ -12,12 +12,10 @@ namespace KT8_2_
         {
             Dictionary<string, string> contacts = new Dictionary<string, string>();
             string choice = "";
-
             while (choice != "0")
             {
                 ShowMenu();
                 choice = Console.ReadLine();
-
                 if (choice == "1")
                 {
                     AddContact(contacts);
@@ -44,7 +42,6 @@ namespace KT8_2_
                 }
             }
         }
-
         static void ShowMenu()
         {
             Console.WriteLine();
@@ -56,13 +53,11 @@ namespace KT8_2_
             Console.WriteLine("0. Выйти из программы");
             Console.Write("Выберите пункт: ");
         }
-
         static string Ask(string question)
         {
             Console.Write(question);
             return Console.ReadLine();
         }
-
         static void AddContact(Dictionary<string, string> contacts)
         {
             string name = Ask("Введите имя: ");
@@ -77,11 +72,9 @@ namespace KT8_2_
                 Console.WriteLine("Контакт добавлен");
             }
         }
-
         static void DeleteContact(Dictionary<string, string> contacts)
         {
             string name = Ask("Введите имя для удаления: ");
-
             if (contacts.ContainsKey(name))
             {
                 contacts.Remove(name);
@@ -92,11 +85,9 @@ namespace KT8_2_
                 Console.WriteLine($"Контакт {name} не найден");
             }
         }
-
         static void SearchContact(Dictionary<string, string> contacts)
         {
             string name = Ask("Введите имя для поиска: ");
-
             if (contacts.ContainsKey(name))
             {
                 Console.WriteLine($"{name}: {contacts[name]}");
@@ -106,7 +97,6 @@ namespace KT8_2_
                 Console.WriteLine($"Контакт {name} не найден");
             }
         }
-
         static void EditContact(Dictionary<string, string> contacts)
         {
             string name = Ask("Введите имя: ");
@@ -122,7 +112,6 @@ namespace KT8_2_
                 Console.WriteLine($"Контакт {name} не найден");
             }
         }
-
         static void ShowContacts(Dictionary<string, string> contacts)
         {
             if (contacts.Count == 0)
@@ -130,7 +119,6 @@ namespace KT8_2_
                 Console.WriteLine("Телефонная книга пуста");
                 return;
             }
-
             foreach (var contact in contacts)
             {
                 Console.WriteLine($"{contact.Key}: {contact.Value}");
