@@ -1,0 +1,116 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KT2_lxp_
+{
+    class Student
+    {
+        private string _name;
+        protected int _grade;
+        internal int Id;
+        protected internal string Group;
+        public Student(string name, int grade, int id, string group)
+        {
+            _name = name;
+            _grade = grade;
+            Id = id;
+            Group = group;
+        }
+        public string GetName()
+        {
+            return _name;
+        }
+        public void SetGrade(int grade)
+        {
+            if (IsValidGrade(grade))
+            {
+                _grade = grade;
+            }
+        }
+        public virtual void PrintInfo()
+        {
+            Console.WriteLine("Студент: " + _name + ", оценка: " + _grade + ", группа: " + Group);
+        }
+        private bool IsValidGrade(int grade)
+        {
+            return grade >= 1 && grade <= 5;
+        }
+        protected double CalculateScholarship()
+        {
+            if (_grade == 5)
+            {
+                return 4242;
+            }
+            if (_grade == 4)
+            {
+                return 1337;
+            }
+            return 0;
+        }
+        internal string GetServiceInfo()
+        {
+            return "ID: " + Id + ", имя: " + _name;
+        }
+        protected internal void ChangeGroup(string newGroup)
+        {
+            Group = newGroup;
+        }
+    }
+    class AdvancedStudent : Student
+    {
+        private string _thesis;
+        public AdvancedStudent(string name, int grade, int id, string group, string thesis)
+            : base(name, grade, id, group)
+        {
+            _thesis = thesis;
+        }
+        public void PrintScholarship()
+        {
+            Console.WriteLine("Стипендия " + GetName() + ": " + CalculateScholarship() + " руб., оценка: " + _grade);
+        }
+        public override void PrintInfo()
+        {
+            base.PrintInfo();
+            Console.WriteLine("Тема диплома: " + _thesis);
+        }
+        public void MoveToGroup(string newGroup)
+        {
+            ChangeGroup(newGroup);
+        }
+    }
+    class StudentManager
+    {
+        internal void ShowServiceInfo(Student student)
+        {
+            Console.WriteLine(student.GetServiceInfo());
+            Console.WriteLine("Id: " + student.Id);
+        }
+        internal void ChangeStudentGroup(Student student, string group)
+        {
+            student.ChangeGroup(group);
+        }
+    }
+    class Program
+    {
+        static void Main()
+        {
+            Student student = new Student("Рома", 4, 1, "ИТ-СОИП-25-ПР1");
+            student.PrintInfo();
+            student.SetGrade(5);
+            student.PrintInfo();
+            Console.WriteLine("Имя: " + student.GetName());
+            AdvancedStudent advanced = new AdvancedStudent("Наташа", 5, 2, "ИТ-СОИП-25-ПР1", "Веб-приложения");
+            advanced.PrintInfo();
+            advanced.PrintScholarship();
+            advanced.MoveToGroup("ИТ-СОИП-25-ПР1");
+            advanced.PrintInfo();
+            StudentManager manager = new StudentManager();
+            manager.ShowServiceInfo(student);
+            manager.ChangeStudentGroup(student, "ИТ-СОИП-25-ПР1");
+            student.PrintInfo();
+        }
+    }
+}
