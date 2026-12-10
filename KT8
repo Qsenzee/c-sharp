@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KT8
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<int> numbers = new List<int>();
+            for (int i = 1; i <= 10; i++)
+            {
+                numbers.Add(ReadInt("Введите число " + i + ": "));
+            }
+
+            Console.WriteLine();
+            Console.Write("Исходный список: ");
+            PrintList(numbers);
+
+            int max = numbers[0];
+            int min = numbers[0];
+            int sum = 0;
+            foreach (int n in numbers)
+            {
+                if (n > max)
+                {
+                    max = n;
+                }
+                if (n < min)
+                {
+                    min = n;
+                }
+                sum += n;
+            }
+            double average = (double)sum / numbers.Count;
+
+            Console.WriteLine("Максимум: " + max);
+            Console.WriteLine("Минимум: " + min);
+            Console.WriteLine("Среднее значение: " + average.ToString(CultureInfo.InvariantCulture));
+
+            numbers.RemoveAll(x => x % 2 == 0);
+            numbers.Sort();
+
+            Console.Write("Итоговый список: ");
+            PrintList(numbers);
+
+            Console.ReadKey();
+        }
+
+        static int ReadInt(string text)
+        {
+            int result;
+            Console.Write(text);
+            while (!int.TryParse(Console.ReadLine(), out result))
+            {
+                Console.Write("Это не целое число, повторите ввод: ");
+            }
+            return result;
+        }
+
+        static void PrintList(List<int> list)
+        {
+            foreach (int n in list)
+            {
+                Console.Write(n + " ");
+            }
+            Console.WriteLine();
+        }
+    }
+}
