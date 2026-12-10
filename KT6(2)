@@ -14,7 +14,6 @@ namespace KT6_2_
             PersonDemo();
             Console.ReadKey();
         }
-
         static void SwapDemo()
         {
             int x = 7, y = 20;
@@ -26,7 +25,6 @@ namespace KT6_2_
             Console.WriteLine("После SwapWithRef: x = " + x + ", y = " + y);
             Console.WriteLine();
         }
-
         static void SwapWithoutRef(int a, int b)
         {
             int buffer = a;
@@ -34,7 +32,6 @@ namespace KT6_2_
             b = buffer;
             Console.WriteLine("Внутри SwapWithoutRef: a = " + a + ", b = " + b);
         }
-
         static void SwapWithRef(ref int a, ref int b)
         {
             int buffer = a;
@@ -42,17 +39,14 @@ namespace KT6_2_
             b = buffer;
             Console.WriteLine("Внутри SwapWithRef: a = " + a + ", b = " + b);
         }
-
         static void PersonDemo()
         {
             Person person1 = new Person("Дмитрий", 28);
             Person person2 = new Person("Анна", 22);
-
             Console.WriteLine("Исходные данные:");
             person1.Show();
             person2.Show();
             Console.WriteLine();
-
             Console.WriteLine("--- Попытка сброса БЕЗ ref ---");
             ResetPersonWithoutRef(person1);
             if (person1 != null)
@@ -61,7 +55,6 @@ namespace KT6_2_
                 person1.Show();
             }
             Console.WriteLine();
-
             Console.WriteLine("--- Попытка сброса С ref ---");
             ResetPersonWithRef(ref person2);
             if (person2 == null)
@@ -69,44 +62,37 @@ namespace KT6_2_
                 Console.WriteLine("person2 is null : Name: null, Age: null;");
             }
             Console.WriteLine();
-
             Console.WriteLine("--- Изменение состояния объекта (без ref) ---");
             Rename(person1, "Игорь");
             person1.Show();
         }
-
         static void ResetPersonWithoutRef(Person person)
         {
             person = null;
             Console.WriteLine("Внутри ResetPersonWithoutRef: person установлен в null.");
         }
-
-        static void ResetPersonWithRef(ref Person person)
+            static void ResetPersonWithRef(ref Person person)
         {
             person = null;
             Console.WriteLine("Внутри ResetPersonWithRef: person установлен в null.");
         }
-
-        static void Rename(Person person, string newName)
+            static void Rename(Person person, string newName)
         {
             person.Name = newName;
         }
     }
-
     class Person
     {
         public string Name { get; set; }
         public int Age { get; set; }
-
         public Person(string name, int age)
         {
             Name = name;
             Age = age;
         }
-
         public void Show()
         {
-            Console.WriteLine("Name: " + Name + ", Age: " + Age);
+        Console.WriteLine("Name: " + Name + ", Age: " + Age);
         }
     }
 }
