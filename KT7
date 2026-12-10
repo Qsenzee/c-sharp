@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KT7
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Vehicle[] garage =
+            {
+                new Car("Toyota", "Camry", 2020, 4),
+                new Car("Subaru", "BRZ", 2018, 2),
+                new Motorcycle("Honda", "CB500", 2021, false),
+                new Motorcycle("Ural", "Gear Up", 2019, true)
+            };
+
+            Console.WriteLine("--- Полиморфизм ---");
+            for (int i = 0; i < garage.Length; i++)
+            {
+                ShowVehicle(garage[i]);
+            }
+
+            Console.WriteLine("--- Инкапсуляция ---");
+            Car firstCar = (Car)garage[0];
+            Console.WriteLine("Марка: " + firstCar.Brand);
+            Console.WriteLine("Модель: " + firstCar.Model);
+            Console.WriteLine("Дверей: " + firstCar.NumberOfDoors);
+            firstCar.Year = 2023;
+            Console.WriteLine("Год после изменения: " + firstCar.Year);
+            firstCar.Year = 1500;
+            Console.WriteLine("Год после неверного значения: " + firstCar.Year);
+
+            Console.ReadKey();
+        }
+
+        static void ShowVehicle(Vehicle vehicle)
+        {
+            Console.WriteLine(vehicle.GetInfo());
+            vehicle.StartEngine();
+            Console.WriteLine();
+        }
+    }
+
+    abstract class Vehicle
+    {
+        protected string brand;
+        protected string model;
+        protected int year;
+
+        public Vehicle(string brand, string model, int year)
+        {
+            this.brand = brand;
+            this.model = model;
+            this.year = year;
+        }
+
+        public string Brand
+        {
+            get { return brand; }
+        }
+
+        public string Model
+        {
+            get { return model; }
+        }
+
+        public int Year
+        {
+            get { return year; }
+            set
+            {
+                if (value < 1886)
+                {
+                    Console.WriteLine("Ошибка: год выпуска не может быть меньше 1886");
+                    return;
+                }
+                year = value;
+            }
+        }
+
+        public abstract void StartEngine();
+
+        public virtual string GetInfo()
+        {
+            return brand + " " + model + ", " + year + " г.";
+        }
+    }
+
+    class Car : Vehicle
+    {
+        private int numberOfDoors;
+
+        public Car(string brand, string model, int year, int numberOfDoors) : base(brand, model, year)
+        {
+            this.numberOfDoors = numberOfDoors;
+        }
+
+        public int NumberOfDoors
+        {
+            get { return numberOfDoors; }
+        }
+
+        public override void StartEngine()
+        {
+            Console.WriteLine("Двигатель автомобиля заведён");
+        }
+
+        public override string GetInfo()
+        {
+            return "Легковой автомобиль: " + base.GetInfo() + ", дверей: " + numberOfDoors;
+        }
+    }
+
+    class Motorcycle : Vehicle
+    {
+        private bool hasSidecar;
+
+        public Motorcycle(string brand, string model, int year, bool hasSidecar) : base(brand, model, year)
+        {
+            this.hasSidecar = hasSidecar;
+        }
+
+        public bool HasSidecar
+        {
+            get { return hasSidecar; }
+        }
+
+        public override void StartEngine()
+        {
+            Console.WriteLine("Двигатель мотоцикла заведён");
+        }
+
+        public override string GetInfo()
+        {
+            string sidecar = hasSidecar ? "с коляской" : "без коляски";
+            return "Мотоцикл: " + base.GetInfo() + ", " + sidecar;
+        }
+    }
+}
