@@ -12,31 +12,24 @@ namespace KT4
         {
             Point p1; p1.X = 5; p1.Y = 23;
             Point p2; p2.X = 12; p2.Y = 1;
-
             Console.WriteLine("Точка 1: (" + p1.X + "; " + p1.Y + ")");
             Console.WriteLine("Точка 2: (" + p2.X + "; " + p2.Y + ")");
             Console.WriteLine("Расстояние: " + p1.Distance(p2));
-
             Rectangle rect;
             rect.Width = 5;
             rect.Height = 3;
-
             Console.WriteLine("Площадь: " + rect.Area());
             Console.WriteLine("Периметр: " + rect.Perimeter());
-
             Book book;
             book.Title = "Как всегда убивать с дигла";
             book.Author = "Niko";
             book.Year = 2022;
-
             Console.WriteLine(book.Title + " — " + book.Author + " (" + book.Year + ")");
         }
     }
-
     struct Point
     {
         public int X; public int Y;
-
         public double Distance(Point other)
         {
             int dx = X - other.X;
@@ -45,22 +38,18 @@ namespace KT4
             return result;
         }
     }
-
     public struct Rectangle
     {
         public int Width; public int Height;
-
         public int Area()
         {
             return Width * Height;
         }
-
         public int Perimeter()
         {
             return 2 * (Width + Height);
         }
     }
-
     public struct Book
     {
         public string Title; public string Author; public int Year;
