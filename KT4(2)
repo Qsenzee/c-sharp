@@ -1,0 +1,117 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KT4_2_
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            ComplexNumber a;
+            a.Real = 2;
+            a.Imag = 3;
+
+            ComplexNumber b;
+            b.Real = 1;
+            b.Imag = -4;
+
+            ComplexNumber sum = a.Add(b);
+            ComplexNumber diff = a.Subtract(b);
+            ComplexNumber prod = a.Multiply(b);
+
+            Console.WriteLine("Сумма: " + sum.Real + " + " + sum.Imag + "i");
+            Console.WriteLine("Разность: " + diff.Real + " + " + diff.Imag + "i");
+            Console.WriteLine("Произведение: " + prod.Real + " + " + prod.Imag + "i");
+
+            Color color;
+            color.R = 255;
+            color.G = 128;
+            color.B = 0;
+
+            Console.WriteLine("Цвет: " + color.ToHex());
+
+            SimpleDate date;
+            date.Day = 15;
+            date.Month = 10;
+            date.Year = 2026;
+
+            if (date.IsLeapYear())
+            {
+                Console.WriteLine(date.Year + " год високосный");
+            }
+            else
+            {
+                Console.WriteLine(date.Year + " год не високосный");
+            }
+        }
+    }
+
+    struct ComplexNumber
+    {
+        public int Real;
+        public int Imag;
+
+        public ComplexNumber Add(ComplexNumber other)
+        {
+            ComplexNumber result;
+            result.Real = Real + other.Real;
+            result.Imag = Imag + other.Imag;
+            return result;
+        }
+
+        public ComplexNumber Subtract(ComplexNumber other)
+        {
+            ComplexNumber result;
+            result.Real = Real - other.Real;
+            result.Imag = Imag - other.Imag;
+            return result;
+        }
+
+        public ComplexNumber Multiply(ComplexNumber other)
+        {
+            ComplexNumber result;
+            result.Real = Real * other.Real - Imag * other.Imag;
+            result.Imag = Real * other.Imag + Imag * other.Real;
+            return result;
+        }
+    }
+
+    public struct Color
+    {
+        public byte R;
+        public byte G;
+        public byte B;
+
+        public string ToHex()
+        {
+            return "#" + R.ToString("X2") + G.ToString("X2") + B.ToString("X2");
+        }
+    }
+
+    public struct SimpleDate
+    {
+        public int Day;
+        public int Month;
+        public int Year;
+
+        public bool IsLeapYear()
+        {
+            if (Year % 400 == 0)
+            {
+                return true;
+            }
+            if (Year % 100 == 0)
+            {
+                return false;
+            }
+            if (Year % 4 == 0)
+            {
+                return true;
+            }
+            return false;
+        }
+    }
+}
