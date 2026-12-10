@@ -1,0 +1,126 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KT8_3_
+{
+    internal class Program
+    {
+        static Queue<string> waiting = new Queue<string>();
+        static Stack<string> served = new Stack<string>();
+
+        static void Main(string[] args)
+        {
+            bool work = true;
+            while (work)
+            {
+                Console.WriteLine();
+                Console.WriteLine("1. Добавить клиента в очередь");
+                Console.WriteLine("2. Обслужить следующего клиента");
+                Console.WriteLine("3. Показать текущую очередь");
+                Console.WriteLine("4. Показать историю обслуживания");
+                Console.WriteLine("5. Отменить последнее обслуживание");
+                Console.WriteLine("6. Показать количество ожидающих клиентов");
+                Console.WriteLine("0. Выйти из программы");
+                Console.Write("Выберите пункт: ");
+
+                switch (Console.ReadLine())
+                {
+                    case "1":
+                        AddClient();
+                        break;
+                    case "2":
+                        ServeClient();
+                        break;
+                    case "3":
+                        ShowQueue();
+                        break;
+                    case "4":
+                        ShowHistory();
+                        break;
+                    case "5":
+                        UndoService();
+                        break;
+                    case "6":
+                        Console.WriteLine("Ожидающих клиентов: " + waiting.Count);
+                        break;
+                    case "0":
+                        work = false;
+                        break;
+                    default:
+                        Console.WriteLine("Такого пункта нет");
+                        break;
+                }
+            }
+        }
+        static void AddClient()
+        {
+            Console.Write("Введите имя клиента: ");
+            string name = Console.ReadLine();
+            waiting.Enqueue(name);
+            Console.WriteLine("Клиент " + name + " добавлен в очередь");
+        }
+        static void ServeClient()
+        {
+            if (waiting.Count == 0)
+            {
+                Console.WriteLine("Очередь пуста, обслуживать некого");
+                return;
+            }
+            string client = waiting.Dequeue();
+            served.Push(client);
+            Console.WriteLine("Обслужен клиент: " + client);
+            if (waiting.Count > 0)
+            {
+                Console.WriteLine("Следующий в очереди: " + waiting.Peek());
+            }
+        }
+        static void ShowQueue()
+        {
+            if (waiting.Count == 0)
+            {
+                Console.WriteLine("Очередь пуста");
+                return;
+            }
+            Console.WriteLine("Текущая очередь:");
+            int number = 1;
+            foreach (string client in waiting)
+            {
+                Console.WriteLine(number + ". " + client);
+                number++;
+            }
+        }
+        static void ShowHistory()
+        {
+            if (served.Count == 0)
+            {
+                Console.WriteLine("История обслуживания пуста");
+                return;
+            }
+            Console.WriteLine("История обслуживания (последний сверху):");
+            foreach (string client in served)
+            {
+                Console.WriteLine(client);
+            }
+        }
+        static void UndoService()
+        {
+            if (served.Count == 0)
+            {
+                Console.WriteLine("История обслуживания пуста, отменять нечего");
+                return;
+            }
+            string client = served.Pop();
+            Queue<string> newQueue = new Queue<string>();
+            newQueue.Enqueue(client);
+            foreach (string other in waiting)
+            {
+                newQueue.Enqueue(other);
+            }
+            waiting = newQueue;
+            Console.WriteLine("Обслуживание отменено, клиент " + client + " возвращён в начало очереди");
+        }
+    }
+}
