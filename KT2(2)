@@ -42,7 +42,6 @@ namespace KT2_lxp2_
             Book book2 = new Book("Как занять B плент", "S1mple", 2021);
             Book book3 = new Book("Как стоять на B пленту", "Donk");
             Book book4 = new Book("Преступление и наказание", "Фёдор Достоевский", 1866);
-
             book1.DisplayInfo();
             book2.DisplayInfo();
             book3.DisplayInfo();
