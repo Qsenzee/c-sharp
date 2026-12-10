@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace oop_c_12
+namespace KT6_2_
 {
     internal class Program
     {
