@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KT2_lxp2_
+{
+    class Book
+    {
+        public string Title { get; set; }
+        public string Author { get; set; }
+        public int Year { get; set; }
+        public Book()
+        {
+            Title = "Без названия";
+            Author = "Неизвестен";
+            Year = 0;
+        }
+        public Book(string title, string author, int year)
+        {
+            Title = title;
+            Author = author;
+            Year = year;
+        }
+        public Book(string title, string author)
+        {
+            Title = title;
+            Author = author;
+            Year = 2025;
+        }
+        public void DisplayInfo()
+        {
+            Console.WriteLine("Название: " + Title + ", автор: " + Author + ", год: " + Year);
+        }
+    }
+    class Program
+    {
+        static void Main()
+        {
+            Book book1 = new Book();
+            Book book2 = new Book("Как занять B плент", "S1mple", 2021);
+            Book book3 = new Book("Как стоять на B пленту", "Donk");
+            Book book4 = new Book("Преступление и наказание", "Фёдор Достоевский", 1866);
+
+            book1.DisplayInfo();
+            book2.DisplayInfo();
+            book3.DisplayInfo();
+            book4.DisplayInfo();
+        }
+    }
+}
