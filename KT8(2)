@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KT8_2_
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Dictionary<string, string> contacts = new Dictionary<string, string>();
+            string choice = "";
+
+            while (choice != "0")
+            {
+                ShowMenu();
+                choice = Console.ReadLine();
+
+                if (choice == "1")
+                {
+                    AddContact(contacts);
+                }
+                else if (choice == "2")
+                {
+                    DeleteContact(contacts);
+                }
+                else if (choice == "3")
+                {
+                    SearchContact(contacts);
+                }
+                else if (choice == "4")
+                {
+                    EditContact(contacts);
+                }
+                else if (choice == "5")
+                {
+                    ShowContacts(contacts);
+                }
+                else if (choice != "0")
+                {
+                    Console.WriteLine("Такого пункта нет");
+                }
+            }
+        }
+
+        static void ShowMenu()
+        {
+            Console.WriteLine();
+            Console.WriteLine("1. Добавить контакт");
+            Console.WriteLine("2. Удалить контакт");
+            Console.WriteLine("3. Найти контакт по имени");
+            Console.WriteLine("4. Изменить номер телефона");
+            Console.WriteLine("5. Вывести все контакты");
+            Console.WriteLine("0. Выйти из программы");
+            Console.Write("Выберите пункт: ");
+        }
+
+        static string Ask(string question)
+        {
+            Console.Write(question);
+            return Console.ReadLine();
+        }
+
+        static void AddContact(Dictionary<string, string> contacts)
+        {
+            string name = Ask("Введите имя: ");
+
+            if (contacts.ContainsKey(name))
+            {
+                Console.WriteLine($"Контакт {name} уже есть в книге");
+            }
+            else
+            {
+                contacts[name] = Ask("Введите номер телефона: ");
+                Console.WriteLine("Контакт добавлен");
+            }
+        }
+
+        static void DeleteContact(Dictionary<string, string> contacts)
+        {
+            string name = Ask("Введите имя для удаления: ");
+
+            if (contacts.ContainsKey(name))
+            {
+                contacts.Remove(name);
+                Console.WriteLine("Контакт удалён");
+            }
+            else
+            {
+                Console.WriteLine($"Контакт {name} не найден");
+            }
+        }
+
+        static void SearchContact(Dictionary<string, string> contacts)
+        {
+            string name = Ask("Введите имя для поиска: ");
+
+            if (contacts.ContainsKey(name))
+            {
+                Console.WriteLine($"{name}: {contacts[name]}");
+            }
+            else
+            {
+                Console.WriteLine($"Контакт {name} не найден");
+            }
+        }
+
+        static void EditContact(Dictionary<string, string> contacts)
+        {
+            string name = Ask("Введите имя: ");
+
+            if (contacts.ContainsKey(name))
+            {
+                string oldPhone = contacts[name];
+                contacts[name] = Ask("Введите новый номер телефона: ");
+                Console.WriteLine($"Номер изменён с {oldPhone} на {contacts[name]}");
+            }
+            else
+            {
+                Console.WriteLine($"Контакт {name} не найден");
+            }
+        }
+
+        static void ShowContacts(Dictionary<string, string> contacts)
+        {
+            if (contacts.Count == 0)
+            {
+                Console.WriteLine("Телефонная книга пуста");
+                return;
+            }
+
+            foreach (var contact in contacts)
+            {
+                Console.WriteLine($"{contact.Key}: {contact.Value}");
+            }
+        }
+    }
+}
