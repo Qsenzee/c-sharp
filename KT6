@@ -14,7 +14,6 @@ namespace KT6
             PointerToPointerCase();
             Console.ReadKey();
         }
-
         static void PrintArray(string title, int[] array)
         {
             Console.Write(title + ": ");
@@ -24,7 +23,6 @@ namespace KT6
             }
             Console.WriteLine();
         }
-
         unsafe static void AddToEach(int[] array, int value)
         {
             fixed (int* start = array)
@@ -37,7 +35,6 @@ namespace KT6
                 }
             }
         }
-
         static void ArrayCase()
         {
             int[] numbers = { 1, 2, 3, 4, 5 };
@@ -46,16 +43,13 @@ namespace KT6
             PrintArray("После", numbers);
             Console.WriteLine();
         }
-
         unsafe static void PointerToPointerCase()
         {
             int x = 50;
             int* p = &x;
             int** pp = &p;
-
             ulong addressX = (ulong)&x;
             ulong addressP = (ulong)&p;
-
             Console.WriteLine("Адрес x: 0x" + addressX.ToString("X"));
             Console.WriteLine("Адрес p: 0x" + addressP.ToString("X"));
             Console.WriteLine("Значение x до: " + x);
