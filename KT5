@@ -15,7 +15,6 @@ namespace KT5
             ShowPair();
             Console.ReadKey();
         }
-
         static void ShowBoxes()
         {
             Box<int> numberBox = new Box<int>();
@@ -26,43 +25,36 @@ namespace KT5
             Console.WriteLine("Строка в коробке: " + textBox.Get());
             Console.WriteLine();
         }
-
         static void ShowSwap()
         {
             int first = 5;
             int second = 10;
             Utils.Swap(ref first, ref second);
             Console.WriteLine("Числа после Swap: " + first + ", " + second);
-
             string word1 = "Hello";
             string word2 = "World";
             Utils.Swap(ref word1, ref word2);
             Console.WriteLine("Строки после Swap: " + word1 + ", " + word2);
             Console.WriteLine();
         }
-
         static void ShowPair()
         {
             Pair<int, string> pair = new Pair<int, string>(5, "Hello");
             Console.WriteLine("Первое значение: " + pair.First + ", Второе значение: " + pair.Second);
         }
     }
-
     class Box<T>
     {
         private T content;
-
         public void Put(T item)
         {
             content = item;
         }
-
         public T Get()
         {
             return content;
         }
     }
-
     static class Utils
     {
         public static void Swap<T>(ref T a, ref T b)
@@ -72,23 +64,19 @@ namespace KT5
             b = buffer;
         }
     }
-
     class Pair<TFirst, TSecond>
     {
         private TFirst first;
         private TSecond second;
-
         public Pair(TFirst first, TSecond second)
         {
             this.first = first;
             this.second = second;
         }
-
         public TFirst First
         {
             get { return first; }
         }
-
         public TSecond Second
         {
             get { return second; }
