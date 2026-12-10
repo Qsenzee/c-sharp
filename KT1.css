@@ -1,0 +1,138 @@
+using System;
+
+public class Book
+{
+    public string Title;
+    private int _pages = 1;
+    public int Pages
+    {
+        get { return _pages; }
+        set
+        {
+            if (value >= 1)
+                _pages = value;
+        }
+    }
+    public void PrintInfo()
+    {
+        Console.WriteLine($"Книга: {Title}, страниц: {_pages}");
+    }
+}
+public class Rectangle
+{
+    private double _width = 1;
+    private double _height = 1;
+
+    public double Width
+    {
+        get { return _width; }
+        set
+        {
+            if (value > 0)
+                _width = value;
+        }
+    }
+    public double Height
+    {
+        get { return _height; }
+        set
+        {
+            if (value > 0)
+                _height = value;
+        }
+    }
+    public double Area()
+    {
+        return _width * _height;
+    }
+}
+public class Student
+{
+    public string Name;
+    private int _grade = 1;
+    public int Grade
+    {
+        get { return _grade; }
+        set
+        {
+            if (value >= 1 && value <= 5)
+            _grade = value;
+        }
+    }
+
+    public void Print()
+    {
+        Console.WriteLine($"Студент: {Name}, оценка: {_grade}");
+    }
+}
+
+public class Car
+{
+    public string Model;
+    private int _speed;
+    public int Speed
+    {
+        get { return _speed; }
+        set
+        {
+            if (value >= 0)
+                _speed = value;
+        }
+    }
+
+    public void Show()
+    {
+        Console.WriteLine($"Авто: {Model}, скорость: {_speed} км/ч");
+    }
+}
+public class Program
+{
+    static void ChangeBookTitle(Book b)
+    {
+        b.Title = "Новое название";
+    }
+
+    static void ReassignBook(Book b)
+    {
+        b = new Book();
+        b.Title = "Другая книга";
+        b.Pages = 100;
+    }
+    static void Main()
+    {
+        Book b = new Book();
+        b.Title = "Как занимать B плент";
+        b.Pages = 500;
+        b.PrintInfo();
+
+        ChangeBookTitle(b);
+        b.PrintInfo();
+        ReassignBook(b);
+        b.PrintInfo();
+
+        Rectangle r = new Rectangle();
+        r.Width = 5;
+        r.Height = 10;
+        Console.WriteLine($"Площадь: {r.Area()}");
+
+        Student s = new Student();
+        s.Name = "Саня";
+        s.Grade = 5;
+        s.Print();
+        s.Grade = 7;
+        s.Print();
+
+        Car c1 = new Car();
+        c1.Model = "Toyota Supra";
+        c1.Speed = 90;
+        c1.Show();
+        Car c2 = new Car();
+        c2.Model = "Lexus Lfa";
+        c2.Speed = 120;
+        c2.Show();
+        Car c3 = new Car();
+        c3.Model = "BMW";
+        c3.Speed = -10;
+        c3.Show();
+    }
+}
