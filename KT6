@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KT6
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            ArrayCase();
+            PointerToPointerCase();
+            Console.ReadKey();
+        }
+
+        static void PrintArray(string title, int[] array)
+        {
+            Console.Write(title + ": ");
+            for (int i = 0; i < array.Length; i++)
+            {
+                Console.Write(array[i] + " ");
+            }
+            Console.WriteLine();
+        }
+
+        unsafe static void AddToEach(int[] array, int value)
+        {
+            fixed (int* start = array)
+            {
+                int* current = start;
+                for (int i = 0; i < array.Length; i++)
+                {
+                    *current = *current + value;
+                    current++;
+                }
+            }
+        }
+
+        static void ArrayCase()
+        {
+            int[] numbers = { 1, 2, 3, 4, 5 };
+            PrintArray("До", numbers);
+            AddToEach(numbers, 10);
+            PrintArray("После", numbers);
+            Console.WriteLine();
+        }
+
+        unsafe static void PointerToPointerCase()
+        {
+            int x = 50;
+            int* p = &x;
+            int** pp = &p;
+
+            ulong addressX = (ulong)&x;
+            ulong addressP = (ulong)&p;
+
+            Console.WriteLine("Адрес x: 0x" + addressX.ToString("X"));
+            Console.WriteLine("Адрес p: 0x" + addressP.ToString("X"));
+            Console.WriteLine("Значение x до: " + x);
+            **pp = 999;
+            Console.WriteLine("Значение x после изменения через **pp: " + x);
+        }
+    }
+}
