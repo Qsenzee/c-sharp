@@ -1,0 +1,99 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace LinqTask
+{
+    internal class Product
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Category { get; set; }
+        public decimal Price { get; set; }
+    }
+
+    internal class Order
+    {
+        public int Id { get; set; }
+        public string CustomerName { get; set; }
+        public int ProductId { get; set; }
+        public int Quantity { get; set; }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            var products = new List<Product>
+            {
+                new() { Id = 1, Name = "Laptop",     Category = "Electronics", Price = 1200 },
+                new() { Id = 2, Name = "Phone",      Category = "Electronics", Price = 800 },
+                new() { Id = 3, Name = "Headphones", Category = "Electronics", Price = 90 },
+                new() { Id = 4, Name = "Desk",       Category = "Furniture",   Price = 300 },
+                new() { Id = 5, Name = "Chair",      Category = "Furniture",   Price = 150 },
+                new() { Id = 6, Name = "Notebook",   Category = "Stationery",  Price = 5 },
+                new() { Id = 7, Name = "Pen",        Category = "Stationery",  Price = 2 }
+            };
+
+            var orders = new List<Order>
+            {
+                new() { Id = 1, CustomerName = "Alex",  ProductId = 1, Quantity = 1 },
+                new() { Id = 2, CustomerName = "Maria", ProductId = 3, Quantity = 2 },
+                new() { Id = 3, CustomerName = "Alex",  ProductId = 6, Quantity = 10 },
+                new() { Id = 4, CustomerName = "John",  ProductId = 4, Quantity = 1 },
+                new() { Id = 5, CustomerName = "Maria", ProductId = 2, Quantity = 1 },
+                new() { Id = 6, CustomerName = "John",  ProductId = 7, Quantity = 20 },
+                new() { Id = 7, CustomerName = "Alex",  ProductId = 5, Quantity = 2 }
+            };
+
+            Console.WriteLine("1. Товары дороже 100 (по убыванию цены):");
+            var expensive = products
+                .Where(p => p.Price > 100)
+                .OrderByDescending(p => p.Price)
+                .ToList();
+            foreach (var p in expensive)
+                Console.WriteLine($"   {p.Name} - {p.Price}");
+
+            Console.WriteLine("\n2. Названия товаров по алфавиту:");
+            var names = products
+                .Select(p => p.Name)
+                .OrderBy(n => n)
+                .ToList();
+            Console.WriteLine("   " + string.Join(", ", names));
+
+            Console.WriteLine("\n3. Уникальные покупатели:");
+            var customers = orders
+                .Select(o => o.CustomerName)
+                .Distinct()
+                .ToList();
+            Console.WriteLine("   " + string.Join(", ", customers));
+
+            Console.WriteLine("\n4. Категории:");
+            var groups = products
+                .GroupBy(p => p.Category)
+                .Select(g => new
+                {
+                    Category = g.Key,
+                    Count = g.Count(),
+                    AvgPrice = g.Average(p => p.Price)
+                });
+            foreach (var g in groups)
+                Console.WriteLine($"   {g.Category}: товаров = {g.Count}, средняя цена = {g.AvgPrice:F2}");
+
+            Console.WriteLine("\n5. Заказы:");
+            var details = orders.Join(
+                products,
+                o => o.ProductId,
+                p => p.Id,
+                (o, p) => new
+                {
+                    o.CustomerName,
+                    ProductName = p.Name,
+                    o.Quantity,
+                    Total = p.Price * o.Quantity
+                });
+            foreach (var d in details)
+                Console.WriteLine($"   {d.CustomerName} | {d.ProductName} | {d.Quantity} шт. | {d.Total}");
+        }
+    }
+}
