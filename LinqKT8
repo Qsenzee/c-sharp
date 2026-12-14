@@ -1,0 +1,70 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace LinqKT8
+{
+    internal class Book
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public string Author { get; set; }
+        public Book(int id, string title, string author)
+        {
+            Id = id;
+            Title = title;
+            Author = author;
+        }
+        public override string ToString() => $"{Id}. {Title} ({Author})";
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<Book> catalog = new List<Book>
+            {
+                new Book(1, "Мёртвые души", "Н.В.Гоголь"),
+                new Book(2, "Обломов", "И.А.Гончаров"),
+                new Book(3, "Война и мир", "Л.Н.Толстой"),
+                new Book(4, "Евгений Онегин", "А.С.Пушкин")
+            };
+            Dictionary<int, string> issuedBooks = new Dictionary<int, string>();
+            HashSet<string> readers = new HashSet<string>();
+            IssueBook(catalog, issuedBooks, readers, 1, "Арсений");
+            IssueBook(catalog, issuedBooks, readers, 2, "Рома");
+            IssueBook(catalog, issuedBooks, readers, 3, "Матвей");
+            IssueBook(catalog, issuedBooks, readers, 1, "Даня");
+            Console.WriteLine("\nКаталог:");
+            foreach (Book book in catalog)
+                Console.WriteLine(book);
+            Console.WriteLine("\nВыданные книги:");
+            foreach (KeyValuePair<int, string> pair in issuedBooks)
+            {
+                Book book = catalog.First(b => b.Id == pair.Key);
+                Console.WriteLine($"{book.Title} -> {pair.Value}");
+            }
+            Console.WriteLine("\nДоступные книги:");
+            foreach (Book book in catalog.Where(b => !issuedBooks.ContainsKey(b.Id)))
+                Console.WriteLine(book);
+        }
+        static void IssueBook(List<Book> catalog, Dictionary<int, string> issuedBooks,
+                              HashSet<string> readers, int bookId, string readerName)
+        {
+            if (issuedBooks.ContainsKey(bookId))
+            {
+                Console.WriteLine($"Книга {bookId} уже выдана: {issuedBooks[bookId]}.");
+                return;
+            }
+            issuedBooks[bookId] = readerName;
+            readers.Add(readerName);
+            Console.WriteLine($"Книга {bookId} выдана {readerName}.");
+        }
+        static void ReturnBook(Dictionary<int, string> issuedBooks, int bookId)
+        {
+            if (issuedBooks.Remove(bookId))
+                Console.WriteLine($"\nКнига {bookId} возвращена.");
+            else
+                Console.WriteLine($"\nКнига {bookId} не была выдана.");
+        }
+    }
+}
