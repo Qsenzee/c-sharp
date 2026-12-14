@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace LinqTask
 {
@@ -11,7 +13,6 @@ namespace LinqTask
         public string Category { get; set; }
         public decimal Price { get; set; }
     }
-
     internal class Order
     {
         public int Id { get; set; }
@@ -19,7 +20,6 @@ namespace LinqTask
         public int ProductId { get; set; }
         public int Quantity { get; set; }
     }
-
     internal class Program
     {
         static void Main(string[] args)
@@ -34,7 +34,6 @@ namespace LinqTask
                 new() { Id = 6, Name = "Notebook",   Category = "Stationery",  Price = 5 },
                 new() { Id = 7, Name = "Pen",        Category = "Stationery",  Price = 2 }
             };
-
             var orders = new List<Order>
             {
                 new() { Id = 1, CustomerName = "Alex",  ProductId = 1, Quantity = 1 },
@@ -45,7 +44,6 @@ namespace LinqTask
                 new() { Id = 6, CustomerName = "John",  ProductId = 7, Quantity = 20 },
                 new() { Id = 7, CustomerName = "Alex",  ProductId = 5, Quantity = 2 }
             };
-
             Console.WriteLine("1. Товары дороже 100 (по убыванию цены):");
             var expensive = products
                 .Where(p => p.Price > 100)
@@ -53,21 +51,18 @@ namespace LinqTask
                 .ToList();
             foreach (var p in expensive)
                 Console.WriteLine($"   {p.Name} - {p.Price}");
-
             Console.WriteLine("\n2. Названия товаров по алфавиту:");
             var names = products
                 .Select(p => p.Name)
                 .OrderBy(n => n)
                 .ToList();
             Console.WriteLine("   " + string.Join(", ", names));
-
             Console.WriteLine("\n3. Уникальные покупатели:");
             var customers = orders
                 .Select(o => o.CustomerName)
                 .Distinct()
                 .ToList();
             Console.WriteLine("   " + string.Join(", ", customers));
-
             Console.WriteLine("\n4. Категории:");
             var groups = products
                 .GroupBy(p => p.Category)
@@ -79,7 +74,6 @@ namespace LinqTask
                 });
             foreach (var g in groups)
                 Console.WriteLine($"   {g.Category}: товаров = {g.Count}, средняя цена = {g.AvgPrice:F2}");
-
             Console.WriteLine("\n5. Заказы:");
             var details = orders.Join(
                 products,
